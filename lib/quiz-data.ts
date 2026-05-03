@@ -32,45 +32,6 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 2,
-    type: 'feedback',
-    pepeFile: '/pepes/q3.png',
-    memeCaption: "YOU MESSED UP ON A HIGH-STAKES PROJECT.",
-    question: "What feedback approach actually helps you bounce back?",
-    options: [
-      { text: "Honest and immediate. I'd rather know now than spiral discovering it later.", value: 'DIRECT' },
-      { text: "Acknowledge what I did well too, so I don't shut down completely.", value: 'COMPASSIONATE' },
-      { text: "Focus on the path forward, not relitigating what went wrong.", value: 'FORWARD' },
-      { text: "Send a short note first, then give me time to process before we talk.", value: 'REFLECTIVE' },
-    ],
-  },
-  {
-    id: 3,
-    type: 'feedback',
-    pepeFile: '/pepes/q5.png',
-    memeCaption: "YOUR MANAGER HAS CONSTRUCTIVE FEEDBACK FOR YOU.",
-    question: "How do you actually want to receive it?",
-    options: [
-      { text: "Just say it. Don't soften the blow.", value: 'DIRECT' },
-      { text: "Start with what's working, then the critique, end on a positive.", value: 'COMPASSIONATE' },
-      { text: "Tell me what to do differently. Skip what went wrong.", value: 'FORWARD' },
-      { text: "Send it in writing first so I can sit with it before we discuss.", value: 'REFLECTIVE' },
-    ],
-  },
-  {
-    id: 4,
-    type: 'feedback',
-    pepeFile: '/pepes/q7.png',
-    memeCaption: "Feedback that doesn't start with 'great job but'",
-    question: "Your own style of giving feedback is...",
-    options: [
-      { text: "Direct and unfiltered. People know exactly where they stand with me.", value: 'DIRECT' },
-      { text: "Balanced. I always frame the critical with the positive.", value: 'COMPASSIONATE' },
-      { text: "Forward-looking. I focus on what to fix, not what already broke.", value: 'FORWARD' },
-      { text: "Considered. I send written context first, then we talk.", value: 'REFLECTIVE' },
-    ],
-  },
-  {
-    id: 5,
     type: 'love_language',
     pepeFile: '/pepes/q9.png',
     memeCaption: 'A TEAMMATE DID SOMETHING NICE UNPROMPTED. THIS IS NOT A DRILL.',
@@ -84,7 +45,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 6,
+    id: 3,
     type: 'love_language',
     pepeFile: '/pepes/q11.png',
     memeCaption: "New hire. Full of hope. Let's keep it that way.",
@@ -98,7 +59,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 7,
+    id: 4,
     type: 'love_language',
     pepeFile: '/pepes/q13.png',
     memeCaption: "YOU'VE BEEN WORKING ON THIS FOR WEEKS. HELLO??",
@@ -112,20 +73,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 8,
-    type: 'feedback',
-    pepeFile: '/pepes/q18.png',
-    memeCaption: "THE FASTEST WAY TO LOSE YOUR TRUST IS...",
-    question: "Pick the worst offender.",
-    options: [
-      { text: "Sugarcoating. Don't dance around the real issue.", value: 'DIRECT' },
-      { text: "Pure criticism with no acknowledgment of what's working.", value: 'COMPASSIONATE' },
-      { text: "Dwelling on the problem without helping me solve it.", value: 'FORWARD' },
-      { text: "Ambushing me with feedback I haven't had time to think about.", value: 'REFLECTIVE' },
-    ],
-  },
-  {
-    id: 9,
+    id: 5,
     type: 'love_language',
     pepeFile: '/pepes/q17.png',
     memeCaption: 'CAREER TRANSITION. VERY NORMAL. TOTALLY FINE.',
@@ -139,7 +87,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 10,
+    id: 6,
     type: 'love_language',
     pepeFile: '/pepes/q19.png',
     memeCaption: 'THE MANAGER WHO ACTUALLY GETS YOU. RARE. ENDANGERED.',
@@ -153,7 +101,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 11,
+    id: 7,
     type: 'love_language',
     pepeFile: '/pepes/q21.png',
     memeCaption: 'THE THING THAT MAKES YOU QUIETLY SPIRAL AT 2PM',
@@ -167,7 +115,20 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 12,
+    id: 8,
+    type: 'feedback',
+    pepeFile: '/pepes/q3.png',
+    memeCaption: "YOU MESSED UP ON A HIGH-STAKES PROJECT.",
+    question: "What feedback approach actually helps you bounce back?",
+    options: [
+      { text: "Honest and immediate. I'd rather know now than spiral discovering it later.", value: 'DIRECT' },
+      { text: "Acknowledge what I did well too, so I don't shut down completely.", value: 'COMPASSIONATE' },
+      { text: "Focus on the path forward, not relitigating what went wrong.", value: 'FORWARD' },
+      { text: "Send a short note first, then give me time to process before we talk.", value: 'REFLECTIVE' },
+    ],
+  },
+  {
+    id: 9,
     type: 'love_language',
     pepeFile: '/pepes/q23.png',
     memeCaption: "THE COLLEAGUE YOU'D GO TO WAR FOR. PICK ONE.",
@@ -181,7 +142,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 13,
+    id: 10,
     type: 'love_language',
     pepeFile: '/pepes/q25.png',
     memeCaption: 'A GOOD MONTH. WHAT MADE IT GOOD.',
@@ -196,7 +157,7 @@ export const QUESTIONS: Question[] = [
   },
   // MBTI
   {
-    id: 14,
+    id: 11,
     type: 'mbti',
     axis: 'EI',
     pepeFile: '/pepes/q2.png',
@@ -208,7 +169,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 15,
+    id: 12,
     type: 'mbti',
     axis: 'EI',
     pepeFile: '/pepes/q9.png',
@@ -220,7 +181,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 16,
+    id: 13,
     type: 'mbti',
     axis: 'EI',
     pepeFile: '/pepes/q3.png',
@@ -232,7 +193,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 17,
+    id: 14,
     type: 'mbti',
     axis: 'SN',
     pepeFile: '/pepes/q16.png',
@@ -244,7 +205,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 18,
+    id: 15,
     type: 'mbti',
     axis: 'SN',
     pepeFile: '/pepes/q4.png',
@@ -256,7 +217,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 19,
+    id: 16,
     type: 'mbti',
     axis: 'SN',
     pepeFile: '/pepes/q8.png',
@@ -268,7 +229,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 20,
+    id: 17,
     type: 'mbti',
     axis: 'TF',
     pepeFile: '/pepes/q7.png',
@@ -280,7 +241,20 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 21,
+    id: 18,
+    type: 'feedback',
+    pepeFile: '/pepes/q5.png',
+    memeCaption: "YOUR MANAGER HAS CONSTRUCTIVE FEEDBACK FOR YOU.",
+    question: "How do you actually want to receive it?",
+    options: [
+      { text: "Just say it. Don't soften the blow.", value: 'DIRECT' },
+      { text: "Start with what's working, then the critique, end on a positive.", value: 'COMPASSIONATE' },
+      { text: "Tell me what to do differently. Skip what went wrong.", value: 'FORWARD' },
+      { text: "Send it in writing first so I can sit with it before we discuss.", value: 'REFLECTIVE' },
+    ],
+  },
+  {
+    id: 19,
     type: 'mbti',
     axis: 'TF',
     pepeFile: '/pepes/q18.png',
@@ -292,7 +266,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 22,
+    id: 20,
     type: 'mbti',
     axis: 'TF',
     pepeFile: '/pepes/q6.png',
@@ -304,7 +278,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 23,
+    id: 21,
     type: 'mbti',
     axis: 'JP',
     pepeFile: '/pepes/q12.png',
@@ -316,7 +290,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 24,
+    id: 22,
     type: 'mbti',
     axis: 'JP',
     pepeFile: '/pepes/q25.png',
@@ -328,7 +302,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 25,
+    id: 23,
     type: 'mbti',
     axis: 'JP',
     pepeFile: '/pepes/q6.png',
@@ -341,7 +315,7 @@ export const QUESTIONS: Question[] = [
   },
   // Enneagram
   {
-    id: 26,
+    id: 24,
     type: 'enneagram',
     pepeFile: '/pepes/q18.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -352,7 +326,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 27,
+    id: 25,
     type: 'enneagram',
     pepeFile: '/pepes/q15.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -363,7 +337,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 28,
+    id: 26,
     type: 'enneagram',
     pepeFile: '/pepes/q24.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -374,7 +348,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 29,
+    id: 27,
     type: 'enneagram',
     pepeFile: '/pepes/q19.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -385,7 +359,20 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 30,
+    id: 28,
+    type: 'feedback',
+    pepeFile: '/pepes/q7.png',
+    memeCaption: "Feedback that doesn't start with 'great job but'",
+    question: "Your own style of giving feedback is...",
+    options: [
+      { text: "Direct and unfiltered. People know exactly where they stand with me.", value: 'DIRECT' },
+      { text: "Balanced. I always frame the critical with the positive.", value: 'COMPASSIONATE' },
+      { text: "Forward-looking. I focus on what to fix, not what already broke.", value: 'FORWARD' },
+      { text: "Considered. I send written context first, then we talk.", value: 'REFLECTIVE' },
+    ],
+  },
+  {
+    id: 29,
     type: 'enneagram',
     pepeFile: '/pepes/q16.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -396,7 +383,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 31,
+    id: 30,
     type: 'enneagram',
     pepeFile: '/pepes/q20.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -407,7 +394,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 32,
+    id: 31,
     type: 'enneagram',
     pepeFile: '/pepes/q23.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -418,7 +405,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 33,
+    id: 32,
     type: 'enneagram',
     pepeFile: '/pepes/q11.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -429,7 +416,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 34,
+    id: 33,
     type: 'enneagram',
     pepeFile: '/pepes/q17.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -440,7 +427,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 35,
+    id: 34,
     type: 'enneagram',
     pepeFile: '/pepes/q10.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -451,7 +438,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 36,
+    id: 35,
     type: 'enneagram',
     pepeFile: '/pepes/q16.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -462,7 +449,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 37,
+    id: 36,
     type: 'enneagram',
     pepeFile: '/pepes/q13.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -473,7 +460,7 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 38,
+    id: 37,
     type: 'enneagram',
     pepeFile: '/pepes/q21.png',
     memeCaption: 'WHICH FEELS MORE LIKE YOU?',
@@ -481,6 +468,19 @@ export const QUESTIONS: Question[] = [
     options: [
       { text: "I feel emotions deeply and sometimes get lost in my inner world", value: '4' },
       { text: "I go with the flow and don't always know what I want or need", value: '9' },
+    ],
+  },
+  {
+    id: 38,
+    type: 'feedback',
+    pepeFile: '/pepes/q18.png',
+    memeCaption: "THE FASTEST WAY TO LOSE YOUR TRUST IS...",
+    question: "Pick the worst offender.",
+    options: [
+      { text: "Sugarcoating. Don't dance around the real issue.", value: 'DIRECT' },
+      { text: "Pure criticism with no acknowledgment of what's working.", value: 'COMPASSIONATE' },
+      { text: "Dwelling on the problem without helping me solve it.", value: 'FORWARD' },
+      { text: "Ambushing me with feedback I haven't had time to think about.", value: 'REFLECTIVE' },
     ],
   },
   {
