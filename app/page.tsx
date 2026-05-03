@@ -41,8 +41,7 @@ export default function LandingPage() {
 
         {/* Subtitle */}
         <p className="text-xl text-gray-300 font-medium">
-          Find out your work love language + personality type.{' '}
-          <span className="text-purple-400">Chaos ensues.</span>
+          Find out your work love language + personality type.
         </p>
 
         {/* Meme disclaimer */}
