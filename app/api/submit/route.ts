@@ -8,9 +8,9 @@ const supabase = createClient(
 
 export async function POST(request: NextRequest) {
   const body = await request.json()
-  const { name, love_language, mbti_type, enneagram_type, answers } = body
+  const { name, love_language, mbti_type, enneagram_type, feedback_style, answers } = body
 
-  if (!name || !love_language || !mbti_type || !enneagram_type) {
+  if (!name || !love_language || !mbti_type || !enneagram_type || !feedback_style) {
     return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
   }
 
@@ -19,6 +19,7 @@ export async function POST(request: NextRequest) {
     love_language,
     mbti_type,
     enneagram_type,
+    feedback_style,
     answers,
   })
 

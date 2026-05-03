@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { LOVE_LANGUAGE_META, MBTI_META, ENNEAGRAM_META } from '@/lib/quiz-data'
+import { LOVE_LANGUAGE_META, MBTI_META, ENNEAGRAM_META, FEEDBACK_META } from '@/lib/quiz-data'
 import type { QuizResults } from '@/lib/scoring'
 
 export default function ResultsPage() {
@@ -55,6 +55,7 @@ export default function ResultsPage() {
   const ll = LOVE_LANGUAGE_META[results.loveLanguage]
   const mbti = MBTI_META[results.mbtiType]
   const enn = ENNEAGRAM_META[results.enneagramType]
+  const fb = FEEDBACK_META[results.feedbackStyle]
 
   const llPepe = `/pepes/result-${results.loveLanguage.toLowerCase()}-i.png`
 
@@ -71,13 +72,13 @@ export default function ResultsPage() {
           </h1>
         </div>
 
-        {/* Three result cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {/* Result cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 justify-items-center">
           {/* Love Language */}
           {ll && (
             <div
               className="bg-[#111] rounded-2xl p-6 space-y-4 border-2 flex flex-col"
-              style={{ borderColor: ll.color, maxWidth: 320 }}
+              style={{ borderColor: ll.color, maxWidth: 260 }}
             >
               <div className="flex justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -106,7 +107,7 @@ export default function ResultsPage() {
           {mbti && (
             <div
               className="bg-[#111] rounded-2xl p-6 space-y-4 border-2 flex flex-col"
-              style={{ borderColor: mbti.color, maxWidth: 320 }}
+              style={{ borderColor: mbti.color, maxWidth: 260 }}
             >
               <div className="flex justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -131,7 +132,7 @@ export default function ResultsPage() {
           {enn && (
             <div
               className="bg-[#111] rounded-2xl p-6 space-y-4 border-2 flex flex-col"
-              style={{ borderColor: enn.color, maxWidth: 320 }}
+              style={{ borderColor: enn.color, maxWidth: 260 }}
             >
               <div className="flex justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -149,6 +150,35 @@ export default function ResultsPage() {
                 </h2>
               </div>
               <p className="text-gray-300 text-sm leading-relaxed flex-1">{enn.description}</p>
+            </div>
+          )}
+
+          {/* Feedback Style */}
+          {fb && (
+            <div
+              className="bg-[#111] rounded-2xl p-6 space-y-4 border-2 flex flex-col"
+              style={{ borderColor: fb.color, maxWidth: 260 }}
+            >
+              <div className="flex justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={fb.pepeFile} alt="" width={180} height={180} className="rounded-xl" />
+              </div>
+              <div className="space-y-1">
+                <p
+                  className="text-xs font-bold uppercase tracking-widest"
+                  style={{ color: fb.color }}
+                >
+                  Feedback Style
+                </p>
+                <h2 className="text-xl font-black text-white">{fb.name}</h2>
+              </div>
+              <p className="text-gray-300 text-sm leading-relaxed flex-1">{fb.description}</p>
+              <div className="bg-[#1a1a1a] rounded-xl p-4 space-y-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                  How to give me feedback
+                </p>
+                <p className="text-sm text-gray-300">{fb.worksWith}</p>
+              </div>
             </div>
           )}
         </div>

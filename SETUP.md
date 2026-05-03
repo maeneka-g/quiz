@@ -8,6 +8,7 @@ to align it with the new MBTI + Enneagram scoring model:
 ```sql
 ALTER TABLE quiz_responses ADD COLUMN mbti_type TEXT;
 ALTER TABLE quiz_responses ADD COLUMN enneagram_type TEXT;
+ALTER TABLE quiz_responses ADD COLUMN IF NOT EXISTS feedback_style TEXT;
 ALTER TABLE quiz_responses DROP COLUMN IF EXISTS disc_type;
 ALTER TABLE quiz_responses DROP COLUMN IF EXISTS combo_key;
 ALTER TABLE quiz_responses DROP COLUMN IF EXISTS combo_title;
@@ -25,6 +26,7 @@ CREATE TABLE quiz_responses (
   love_language TEXT NOT NULL,
   mbti_type TEXT NOT NULL,
   enneagram_type TEXT NOT NULL,
+  feedback_style TEXT NOT NULL,
   answers JSONB NOT NULL,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );

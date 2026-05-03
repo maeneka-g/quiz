@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import { supabase, QuizResponse } from '@/lib/supabase'
-import { LOVE_LANGUAGE_META, MBTI_META, ENNEAGRAM_META } from '@/lib/quiz-data'
+import { LOVE_LANGUAGE_META, MBTI_META, ENNEAGRAM_META, FEEDBACK_META } from '@/lib/quiz-data'
 
 export default function HostPage() {
   const [responses, setResponses] = useState<QuizResponse[]>([])
@@ -61,25 +61,29 @@ export default function HostPage() {
     setIsExporting(true)
     setExportStatus('idle')
     try {
-      const headers = ['Name', 'Love Language', 'MBTI', 'Enneagram Type', 'How to Work With Me', 'Love Language Description', 'MBTI Description', 'Enneagram Description']
+      const headers = ['Name', 'Love Language', 'MBTI', 'Enneagram Type', 'Feedback Style', 'How to Work With Me', 'Love Language Description', 'MBTI Description', 'Enneagram Description', 'Feedback Description']
       const rows = responses.map((r) => {
         const ll = LOVE_LANGUAGE_META[r.love_language]
         const mbti = MBTI_META[r.mbti_type]
         const enn = ENNEAGRAM_META[r.enneagram_type]
+        const fb = FEEDBACK_META[r.feedback_style]
         const howToWorkWithMe = [
           ll?.worksWith || '',
           mbti?.worksWith || '',
           enn?.worksWith || '',
+          fb?.worksWith || '',
         ].filter(Boolean).join('\n\n')
         return [
           r.name,
           ll?.name || r.love_language,
           mbti ? `${r.mbti_type} - ${mbti.name}` : r.mbti_type,
           enn ? `Type ${r.enneagram_type} - ${enn.name}` : r.enneagram_type,
+          fb?.name || r.feedback_style,
           howToWorkWithMe,
           ll?.description || '',
           mbti?.description || '',
           enn?.description || '',
+          fb?.description || '',
         ].map((v) => `"${String(v).replace(/"/g, '""')}"`)
       })
       const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n')
@@ -109,10 +113,12 @@ export default function HostPage() {
   const llCounts: Record<string, number> = {}
   const mbtiCounts: Record<string, number> = {}
   const ennCounts: Record<string, number> = {}
+  const fbCounts: Record<string, number> = {}
   for (const r of responses) {
     llCounts[r.love_language] = (llCounts[r.love_language] || 0) + 1
     if (r.mbti_type) mbtiCounts[r.mbti_type] = (mbtiCounts[r.mbti_type] || 0) + 1
     if (r.enneagram_type) ennCounts[r.enneagram_type] = (ennCounts[r.enneagram_type] || 0) + 1
+    if (r.feedback_style) fbCounts[r.feedback_style] = (fbCounts[r.feedback_style] || 0) + 1
   }
 
   return (
@@ -166,7 +172,7 @@ export default function HostPage() {
           </div>
 
           {responses.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Love languages */}
               <div className="space-y-2">
                 <p className="text-xs font-bold uppercase tracking-widest text-gray-500">
@@ -236,6 +242,30 @@ export default function HostPage() {
                   })}
                 </div>
               </div>
+
+              {/* Feedback Style */}
+              <div className="space-y-2">
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-500">
+                  Feedback Style
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {Object.entries(fbCounts).map(([code, count]) => {
+                    const meta = FEEDBACK_META[code]
+                    return (
+                      <span
+                        key={code}
+                        className="px-3 py-1 rounded-full text-sm font-bold text-white"
+                        style={{
+                          backgroundColor: `${meta?.color || '#666'}25`,
+                          border: `1px solid ${meta?.color || '#666'}`,
+                        }}
+                      >
+                        {meta ? meta.name : code} ({count})
+                      </span>
+                    )
+                  })}
+                </div>
+              </div>
             </div>
           )}
         </div>
@@ -258,6 +288,7 @@ export default function HostPage() {
               const ll = LOVE_LANGUAGE_META[r.love_language]
               const mbti = MBTI_META[r.mbti_type]
               const enn = ENNEAGRAM_META[r.enneagram_type]
+              const fb = FEEDBACK_META[r.feedback_style]
               const isNew = newIds.has(r.id)
               return (
                 <div
@@ -294,6 +325,14 @@ export default function HostPage() {
                         style={{ backgroundColor: `${enn.color}25`, border: `1px solid ${enn.color}` }}
                       >
                         {r.enneagram_type} - {enn.name}
+                      </span>
+                    )}
+                    {fb && (
+                      <span
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white"
+                        style={{ backgroundColor: `${fb.color}25`, border: `1px solid ${fb.color}` }}
+                      >
+                        {fb.name}
                       </span>
                     )}
                   </div>

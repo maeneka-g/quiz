@@ -7,7 +7,7 @@ export type MbtiAxis = 'EI' | 'SN' | 'TF' | 'JP'
 
 export interface Question {
   id: number
-  type: 'love_language' | 'mbti' | 'enneagram'
+  type: 'love_language' | 'mbti' | 'enneagram' | 'feedback'
   axis?: MbtiAxis
   pepeFile: string
   memeCaption: string
@@ -32,44 +32,41 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 2,
-    type: 'love_language',
+    type: 'feedback',
     pepeFile: '/pepes/q3.png',
-    memeCaption: 'DAY 4. STILL ALIVE. PRODUCTIVITY: DEBATABLE.',
-    question: "You're having a genuinely rough week. What actually helps?",
+    memeCaption: "YOU MESSED UP ON A HIGH-STAKES PROJECT.",
+    question: "What feedback approach actually helps you bounce back?",
     options: [
-      { text: "You're given space to figure it out without check-ins", value: 'AUT' },
-      { text: "A teammate reaches out unprompted to say you're doing great", value: 'AFF' },
-      { text: "Your effort gets acknowledged somewhere public", value: 'REC' },
-      { text: "Someone blocks time just to sit with you, no problem-solving required", value: 'QT' },
-      { text: "A colleague quietly takes something off your to-do list", value: 'AOS' },
+      { text: "Honest and immediate. I'd rather know now than spiral discovering it later.", value: 'DIRECT' },
+      { text: "Acknowledge what I did well too, so I don't shut down completely.", value: 'COMPASSIONATE' },
+      { text: "Focus on the path forward, not relitigating what went wrong.", value: 'FORWARD' },
+      { text: "Send a short note first, then give me time to process before we talk.", value: 'REFLECTIVE' },
     ],
   },
   {
     id: 3,
-    type: 'love_language',
+    type: 'feedback',
     pepeFile: '/pepes/q5.png',
-    memeCaption: 'YOU FEEL APPRECIATED AT WORK. NAME A MORE FICTIONAL SCENARIO.',
-    question: 'You feel most seen at work when...',
+    memeCaption: "YOUR MANAGER HAS CONSTRUCTIVE FEEDBACK FOR YOU.",
+    question: "How do you actually want to receive it?",
     options: [
-      { text: "A teammate prioritizes time with you even when they're slammed", value: 'QT' },
-      { text: "You have authority to make decisions without needing sign-off", value: 'AUT' },
-      { text: "The people around you are proactively removing obstacles from your path", value: 'AOS' },
-      { text: "Someone notices the specific details of what you did and names them", value: 'AFF' },
-      { text: "Your name comes up in conversations you're not even part of", value: 'REC' },
+      { text: "Just say it. Don't soften the blow.", value: 'DIRECT' },
+      { text: "Start with what's working, then the critique, end on a positive.", value: 'COMPASSIONATE' },
+      { text: "Tell me what to do differently. Skip what went wrong.", value: 'FORWARD' },
+      { text: "Send it in writing first so I can sit with it before we discuss.", value: 'REFLECTIVE' },
     ],
   },
   {
     id: 4,
-    type: 'love_language',
+    type: 'feedback',
     pepeFile: '/pepes/q7.png',
     memeCaption: "Feedback that doesn't start with 'great job but'",
-    question: 'The best version of feedback looks like...',
+    question: "Your own style of giving feedback is...",
     options: [
-      { text: "Practical help identifying blockers and then removing them", value: 'AOS' },
-      { text: "Public acknowledgment in front of peers and leadership", value: 'REC' },
-      { text: "A 1:1 where someone is fully present and actually engaged", value: 'QT' },
-      { text: "Clear goals with full latitude on how to get there", value: 'AUT' },
-      { text: "Detailed, genuine praise that explains exactly what landed and why", value: 'AFF' },
+      { text: "Direct and unfiltered. People know exactly where they stand with me.", value: 'DIRECT' },
+      { text: "Balanced. I always frame the critical with the positive.", value: 'COMPASSIONATE' },
+      { text: "Forward-looking. I focus on what to fix, not what already broke.", value: 'FORWARD' },
+      { text: "Considered. I send written context first, then we talk.", value: 'REFLECTIVE' },
     ],
   },
   {
@@ -116,16 +113,15 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 8,
-    type: 'love_language',
-    pepeFile: '/pepes/q15.png',
-    memeCaption: 'THE TEAM WIN. EVERYONE CELEBRATES DIFFERENTLY.',
-    question: 'Your team is celebrating a big win. What version actually lands for you?',
+    type: 'feedback',
+    pepeFile: '/pepes/q18.png',
+    memeCaption: "THE FASTEST WAY TO LOSE YOUR TRUST IS...",
+    question: "Pick the worst offender.",
     options: [
-      { text: "The win being visible and attributed correctly outside the team", value: 'REC' },
-      { text: "Specific callouts for each person's contribution", value: 'AFF' },
-      { text: "Being given more autonomy as a signal of trust", value: 'AUT' },
-      { text: "The team using the win to make each other's lives easier going forward", value: 'AOS' },
-      { text: "Everyone actually together, not just a Slack thread", value: 'QT' },
+      { text: "Sugarcoating. Don't dance around the real issue.", value: 'DIRECT' },
+      { text: "Pure criticism with no acknowledgment of what's working.", value: 'COMPASSIONATE' },
+      { text: "Dwelling on the problem without helping me solve it.", value: 'FORWARD' },
+      { text: "Ambushing me with feedback I haven't had time to think about.", value: 'REFLECTIVE' },
     ],
   },
   {
@@ -778,5 +774,44 @@ export const ENNEAGRAM_META: Record<string, EnneagramMeta> = {
     color: '#22c55e',
     pepeFile: '/pepes/q11.png',
     worksWith: "Make sure their voice gets heard - they often defer to others without realizing it. Ask them directly what they want and create space for them to say it.",
+  },
+}
+
+export interface FeedbackMeta {
+  name: string
+  description: string
+  color: string
+  worksWith: string
+  pepeFile: string
+}
+
+export const FEEDBACK_META: Record<string, FeedbackMeta> = {
+  DIRECT: {
+    name: 'The Direct',
+    description: "Wants the unvarnished truth, not a softened version of it. Cushioning reads as patronizing or evasive. Built for high-trust, high-candor cultures.",
+    color: '#ef4444',
+    worksWith: "Skip the preamble. State the issue clearly and trust them to handle it. They'd rather hear hard truths immediately than discover them later.",
+    pepeFile: '/pepes/q24.png',
+  },
+  COMPASSIONATE: {
+    name: 'The Compassionate',
+    description: "Processes feedback better when it's anchored in genuine acknowledgment first. The sandwich isn't optional - it's the point. Frame matters as much as content.",
+    color: '#22c55e',
+    worksWith: "Anchor critical feedback in what's working first. Acknowledge their effort and intent before naming what's not landing. The frame matters as much as the message itself.",
+    pepeFile: '/pepes/result-qt-s.png',
+  },
+  FORWARD: {
+    name: 'The Forward-Focused',
+    description: "Wants to skip the post-mortem and focus on what to do differently. Dwelling on past mistakes feels less useful than mapping the path forward. Feedforward over feedback.",
+    color: '#f59e0b',
+    worksWith: "Don't relitigate what went wrong - they already know. Focus the conversation on what to do differently next time. Solutions over post-mortems.",
+    pepeFile: '/pepes/result-aos-i.png',
+  },
+  REFLECTIVE: {
+    name: 'The Reflective',
+    description: "Needs time and space to process before talking through hard feedback. Surprise verbal feedback triggers defensiveness; written context first lets them actually take it in.",
+    color: '#3b82f6',
+    worksWith: "Send hard feedback in writing first and give them at least a day before discussing. Surprise verbal feedback puts them in defensive mode; processing time is when they actually take it in.",
+    pepeFile: '/pepes/result-aut-c.png',
   },
 }

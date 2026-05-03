@@ -44,6 +44,7 @@ export default function QuizPage() {
           love_language: results.loveLanguage,
           mbti_type: results.mbtiType,
           enneagram_type: results.enneagramType,
+          feedback_style: results.feedbackStyle,
           answers: finalAnswers,
         }),
       })

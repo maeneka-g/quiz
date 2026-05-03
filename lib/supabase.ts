@@ -11,6 +11,7 @@ export interface QuizResponse {
   love_language: string
   mbti_type: string
   enneagram_type: string
+  feedback_style: string
   answers: Record<number, string>
   created_at: string
 }
